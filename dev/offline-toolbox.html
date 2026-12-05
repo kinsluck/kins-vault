@@ -1104,6 +1104,65 @@ table.cand tr.win td{background:#eefaf3;color:var(--ok);font-weight:600}
 @media screen and (max-width:880px){
   #tool-loan .ln-cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "m"}
 }
+/* ===== FIRE 计算器 ===== */
+#tool-fire .fr-cols{display:grid;grid-template-columns:308px minmax(0,1fr);gap:14px;align-items:start}
+#tool-fire .fr-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+#tool-fire .fr-fld{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+#tool-fire .fr-k{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+#tool-fire .fr-in{
+  display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:9px;
+  padding:0 9px;background:#fbfcfe;transition:.16s;width:134px;flex:none;justify-content:flex-end;
+}
+#tool-fire .fr-in:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+#tool-fire .fr-in input{
+  flex:1;width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);
+  padding:7px 0;text-align:right;font-variant-numeric:tabular-nums;min-width:0;
+}
+#tool-fire .fr-in i{font-style:normal;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+#tool-fire .fr-form .chips{margin:2px 0 10px}
+#tool-fire .chip.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);font-weight:600}
+#tool-fire .fr-hero{display:flex;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap;padding:2px 0 0}
+#tool-fire .fr-hero-k{font-size:12.5px;color:var(--ink2)}
+#tool-fire .fr-hero b{font-size:34px;line-height:1.15;letter-spacing:-.6px;color:var(--ink);font-variant-numeric:tabular-nums}
+#tool-fire .fr-unit{font-size:13px;color:var(--ink3)}
+#tool-fire .fr-unit em{font-style:normal;color:var(--ink2);font-weight:600}
+#tool-fire .fr-facts{
+  display:flex;gap:4px 16px;justify-content:center;flex-wrap:wrap;
+  font-size:12px;color:var(--ink3);margin-top:5px;font-variant-numeric:tabular-nums;
+}
+#tool-fire .fr-facts b{color:var(--ink2);font-weight:600}
+#tool-fire .fr-chart-wrap{position:relative;margin-top:14px}
+#tool-fire .fr-chart-wrap canvas{display:block;width:100%;height:176px;cursor:crosshair}
+#tool-fire .fr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#tool-fire .fr-box{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fbfcfe;min-width:0}
+#tool-fire .fr-box span{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:3px}
+#tool-fire .fr-box b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+#tool-fire .fr-box i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5}
+#tool-fire .fr-table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+#tool-fire .fr-table th{
+  font-weight:600;color:var(--ink3);font-size:11px;text-align:right;padding:0 0 6px;
+  border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+#tool-fire .fr-table td{text-align:right;padding:5px 0;color:var(--ink2);border-bottom:1px solid #f6f8fc;white-space:nowrap}
+#tool-fire .fr-table th:first-child,#tool-fire .fr-table td:first-child{text-align:left;color:var(--ink)}
+#tool-fire .fr-table tr.hot td{color:var(--brand);font-weight:600}
+#tool-fire .fr-toggle{
+  width:100%;border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink2);
+  padding:0;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+}
+#tool-fire .fr-toggle:hover{color:var(--brand)}
+#tool-fire .fr-toggle i{font-style:normal;font-size:10px;color:var(--ink3);transition:.16s}
+#tool-fire .fr-toggle.on i{transform:rotate(180deg)}
+#tool-fire .fr-tw{margin-top:11px;max-height:372px;overflow:auto}
+#tool-fire .fr-mc{
+  margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;font-size:12px;color:var(--ink3);
+}
+#tool-fire .fr-mc b{color:var(--ink2);font-variant-numeric:tabular-nums}
+@media screen and (max-width:880px){
+  #tool-fire .fr-cols{grid-template-columns:minmax(0,1fr)}
+  #tool-fire .fr-grid{grid-template-columns:minmax(0,1fr)}
+}
 /* ===== 图片加字（图下快速加一行字幕） ===== */
 .cap-ta{min-height:80px;font-family:var(--font-sans);font-size:13px;line-height:1.65}
 #capCanvas{display:block;max-width:100%;border-radius:2px;background:#fff;box-shadow:0 2px 12px rgba(20,35,70,.14)}
@@ -1279,11 +1338,11 @@ table.cand tr.win td{background:#eefaf3;color:var(--ok);font-weight:600}
       <div class="logo"><!--pnid:5E6tt2utb4u9ogrq6CLvRU-->&#129520;</div>
       <div>
         <h1><!--pnid:T3m0nns9JIsNkMDSCGqRDg-->离线工具箱</h1>
-        <p class="sub"><!--pnid:Y9qhPTagkTO2Wi2clAIrRu-->17 个离线小工具 &middot; 金额 / 房贷计算器 / 二维码 / 图片压缩 / 图片编辑 / 图片加字 / Excel 压图 / 表格转图 / 文本对比 / Emoji 大全 / 分级表 / 证件水印 / 列转行 / 文本去重 / 称谓 / 截图套壳 / 文字出图 &middot; 断网可用</p>
+        <p class="sub"><!--pnid:Y9qhPTagkTO2Wi2clAIrRu-->18 个离线小工具 &middot; 金额 / 房贷计算器 / FIRE 计算器 / 二维码 / 图片压缩 / 图片编辑 / 图片加字 / Excel 压图 / 表格转图 / 文本对比 / Emoji 大全 / 分级表 / 证件水印 / 列转行 / 文本去重 / 称谓 / 截图套壳 / 文字出图 &middot; 断网可用</p>
       </div>
     </div>
     <div class="hdr-r">
-      <span class="badge"><!--pnid:rFzqcvyu0Jd6ckVWj8UoC0-->v26 &middot; 2026-11-15</span>
+      <span class="badge"><!--pnid:rFzqcvyu0Jd6ckVWj8UoC0-->v27 &middot; 2026-12-05</span>
       <span class="badge badge-ok"><!--pnid:fij8wnjFigBIaulXEhrBR8-->离线可用</span>
     </div>
   </header>
@@ -1312,6 +1371,7 @@ table.cand tr.win td{background:#eefaf3;color:var(--ok);font-weight:600}
       <button class="tool" data-tool="tier" type="button"><span class="ic"><!--pnid:QuXtyTb9sVeof2J7BUW9NX-->&#127942;</span><!--pnid:sEitR8Fv1stWclM8odEFg4-->分级表</button>
       <button class="tool" data-tool="wm" type="button"><span class="ic"><!--pnid:mTg0ncVmhebmsPbgnk0lHr-->&#128274;</span><!--pnid:bvN0ZHqD1U19m18nVm09mL-->证件水印</button>
       <button class="tool" data-tool="loan" type="button"><span class="ic"><!--pnid:bBKdYmE9RYy7kVRsTudrIp-->&#127968;</span><!--pnid:v91e8goGlsducYkEx8fi3E-->房贷计算器</button>
+      <button class="tool" data-tool="fire" type="button"><span class="ic">&#128293;</span>FIRE 计算器</button>
     </div>
   </nav>
 
@@ -2577,6 +2637,75 @@ table.cand tr.win td{background:#eefaf3;color:var(--ok);font-weight:600}
             <table class="ln-table">
               <thead><tr><th class="ln-yr"><!--pnid:dyR6isjRuOT1TEuL2IBtjf-->年</th><th><!--pnid:06aAPZ64ginby89En62Gzu-->还本金</th><th><!--pnid:Il9kuLOEbq27k8ZFEw3BTx-->还利息</th><th><!--pnid:hwtEIdkr6cil5AUlMNan14-->年末余额</th></tr></thead>
               <tbody id="lnTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="tool-panel" hidden id="tool-fire">
+    <div class="fr-cols">
+
+      <div class="card fr-form">
+        <label class="lbl">① 现在的情况</label>
+        <div class="fr-fld"><span class="fr-k">当前本金</span><span class="fr-in"><input id="frPrincipal" inputmode="decimal" spellcheck="false" type="text" value="160"><i>万元</i></span></div>
+        <div class="fr-fld"><span class="fr-k">当前年龄</span><span class="fr-in"><input id="frAge" inputmode="numeric" spellcheck="false" type="text" value="36"><i>岁</i></span></div>
+        <div class="fr-fld"><span class="fr-k">年消费</span><span class="fr-in"><input id="frSpend" inputmode="decimal" spellcheck="false" type="text" value="3.5"><i>万元</i></span></div>
+        <div class="fr-fld"><span class="fr-k">工作期年收入</span><span class="fr-in"><input id="frIncome" inputmode="decimal" spellcheck="false" type="text" value="0"><i>万元</i></span></div>
+
+        <label class="lbl" style="margin-top:15px">② 假设</label>
+        <div class="fr-fld"><span class="fr-k">年化收益率</span><span class="fr-in"><input id="frRate" inputmode="decimal" spellcheck="false" type="text" value="2"><i>%</i></span></div>
+        <div class="fr-fld"><span class="fr-k">通胀率</span><span class="fr-in"><input id="frInfl" inputmode="decimal" spellcheck="false" type="text" value="2.229"><i>%</i></span></div>
+        <div class="fr-fld"><span class="fr-k">安全提取率</span><span class="fr-in"><input id="frSwr" inputmode="decimal" spellcheck="false" type="text" value="4"><i>%</i></span></div>
+        <div class="chips" id="frSwrChips">
+          <button class="chip" data-swr="3" type="button">3%</button>
+          <button class="chip" data-swr="3.5" type="button">3.5%</button>
+          <button class="chip on" data-swr="4" type="button">4%</button>
+          <button class="chip" data-swr="4.5" type="button">4.5%</button>
+        </div>
+        <div class="fr-fld" style="margin-top:10px"><span class="fr-k">退休后年收入</span><span class="fr-in"><input id="frPost" inputmode="decimal" spellcheck="false" type="text" value="0"><i>万元</i></span></div>
+        <div class="fr-fld"><span class="fr-k">目标退休年龄</span><span class="fr-in"><input id="frTargetAge" inputmode="numeric" spellcheck="false" type="text" value="60"><i>岁</i></span></div>
+        <div class="fr-fld"><span class="fr-k">预期寿命</span><span class="fr-in"><input id="frLife" inputmode="numeric" spellcheck="false" type="text" value="85"><i>岁</i></span></div>
+        <p class="hint">逐年推演：年消费按通胀增长，利息＝（上年本金−本年消费）×年化，本金滚动。负数即「不足」。结果仅供参考，不构成投资建议。</p>
+      </div>
+
+      <div class="fr-main">
+        <div class="card">
+          <div class="fr-hero">
+            <span class="fr-hero-k">按当前设定，钱能撑</span>
+            <b id="frLastYears">—</b>
+            <span class="fr-unit">年 · 到 <em id="frLastAge">—</em> 岁</span>
+          </div>
+          <div class="fr-facts">
+            <span>当前进度 <b id="frProg">—</b></span>
+            <span>距 FIRE <b id="frGap">—</b></span>
+            <span>储蓄率 <b id="frSaveRate">—</b></span>
+          </div>
+          <div class="fr-chart-wrap"><canvas id="frChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="io-head"><span class="io-title">FIRE 社区常用的四种算法</span></div>
+          <div class="fr-grid">
+            <div class="fr-box"><span>FIRE 数字</span><b id="frB1">—</b><i id="frB1s">年消费 ÷ 提取率</i></div>
+            <div class="fr-box"><span>Coast FIRE</span><b id="frB2">—</b><i id="frB2s">到目标年龄靠复利够本</i></div>
+            <div class="fr-box"><span>Barista FIRE</span><b id="frB3">—</b><i id="frB3s">兼职收入抵掉部分支出</i></div>
+            <div class="fr-box"><span>距 FIRE</span><b id="frB4">—</b><i id="frB4s">按工作期年储蓄</i></div>
+          </div>
+          <div style="margin-top:14px;overflow-x:auto">
+            <table class="fr-table" id="frSwrTable"></table>
+          </div>
+          <div class="fr-mc" id="frMc"></div>
+        </div>
+
+        <div class="card">
+          <button class="fr-toggle" id="frToggle" type="button">逐年明细（年龄 · 年消费 · 年利息 · 年末本金）<i>&#9662;</i></button>
+          <div class="fr-tw" hidden id="frTableWrap">
+            <table class="fr-table">
+              <thead><tr><th>年龄</th><th>年消费</th><th>年利息</th><th>年末本金</th></tr></thead>
+              <tbody id="frTbody"></tbody>
             </table>
           </div>
         </div>
@@ -14057,6 +14186,329 @@ window.__t2i = state;   // 调试句柄
 
 /* 切到这个工具时重绘一次：面板隐藏期间 canvas 可能因窗口宽度变化而没跟上 */
 if (window.__toolHook) window.__toolHook('t2i', function(){ if (state.model) rerender(); });
+})();
+</script>
+
+<script>
+/* ================= FIRE 计算器 =================
+   逐年推演口径与 firecalculate.github.io 一致：
+     年消费 = 上年消费 × (1+通胀)
+     年利息 = (上年本金 − 本年消费) × 年化（本金不足时为 0）
+     年末本金 = 上年本金 − 本年消费 + 年利息 + 退休后年收入
+   在此基础上补 FIRE 社区最常引用的几种算法：FIRE 数字 / Coast / Barista /
+   提取率敏感性 / 随机波动（sequence-of-returns）压力测试。 */
+(function(){
+  var panel = document.getElementById('tool-fire');
+  if (!panel) return;
+
+  /* ---------- 纯计算内核 ---------- */
+  function fireSimulate(o){
+    var p = +o.principal || 0, rate = +o.rate || 0, infl = +o.infl || 0;
+    var cons = +o.spend || 0, post = +o.post || 0;
+    var age = Math.round(+o.age || 0);
+    var maxAge = Math.min(120, Math.max(age + 5, Math.round((+o.life || 85) + 15)));
+    var rows = [], depletedAt = null, guard = 0;
+    while (age <= maxAge && guard++ < 400){
+      cons = cons * (1 + infl);
+      var base = p - cons;
+      var interest = base > 0 ? base * rate : 0;
+      var next = base + interest + post;
+      if (next < 0) next = 0;
+      if (depletedAt === null && next <= 0) depletedAt = age;
+      rows.push({ age: age, spend: cons, interest: interest, principal: next, depleted: depletedAt !== null });
+      p = next;
+      if (depletedAt !== null) break;
+      age++;
+    }
+    return { rows: rows, depletedAt: depletedAt, years: depletedAt === null ? null : depletedAt - (+o.age || 0) };
+  }
+
+  // 按「每年净投入 + 实际收益率」推到达成目标需要几年；无解返回 null
+  function yearsToTarget(p, saving, realReturn, target, maxYears){
+    if (p >= target) return 0;
+    if (saving <= 0 && realReturn <= 0) return null;
+    var v = p, n = 0, cap = maxYears || 60;
+    while (n < cap && v < target){
+      v = v * (1 + realReturn) + saving;
+      n++;
+    }
+    return v >= target ? n : null;
+  }
+
+  // Box-Muller 的廉价替代：12 个均匀分布求和，够用于压力测试
+  function gauss(mu, sd){
+    var s = 0;
+    for (var i = 0; i < 12; i++) s += Math.random();
+    return mu + (s - 6) * sd;
+  }
+
+  function monteCarlo(o, runs, vol){
+    runs = runs || 500; vol = vol || 0.12;
+    var start = Math.round(+o.age || 0), life = Math.round(+o.life || 85);
+    if (life <= start) return { rate: 1, runs: runs, p10: 0, p50: 0, p90: 0 };
+    var ok = 0, ends = [];
+    for (var k = 0; k < runs; k++){
+      var p = +o.principal || 0, cons = +o.spend || 0, alive = true;
+      for (var age = start; age < life; age++){
+        cons = cons * (1 + (+o.infl || 0));
+        var base = p - cons;
+        p = base > 0 ? base * (1 + gauss(+o.rate || 0, vol)) : base;
+        p += (+o.post || 0);
+        if (p <= 0){ alive = false; p = 0; break; }
+      }
+      if (alive) ok++;
+      ends.push(p);
+    }
+    ends.sort(function(a, b){ return a - b; });
+    return {
+      rate: ok / runs, runs: runs,
+      p10: ends[Math.floor(runs * 0.1)], p50: ends[Math.floor(runs * 0.5)], p90: ends[Math.floor(runs * 0.9)]
+    };
+  }
+
+  /* ---------- 格式化 ---------- */
+  function fmtW(v, d){
+    if (!isFinite(v)) return '—';
+    d = d === undefined ? 1 : d;
+    var f = Math.pow(10, d);
+    var n = Math.round(v * f) / f;
+    var s = n.toFixed(d), parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return d > 0 ? parts[0] + '.' + parts[1] : parts[0];
+  }
+  function pct1(v){ return (v * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function fmtAxis(v){ return Math.round(v).toLocaleString('zh-CN'); }
+
+  /* ---------- 读输入 ---------- */
+  function val(id, def){
+    var el = document.getElementById(id);
+    var v = el ? parseFloat(el.value) : NaN;
+    return isFinite(v) ? v : def;
+  }
+  function readOpt(){
+    return {
+      principal: val('frPrincipal', 160),
+      age: Math.round(val('frAge', 36)),
+      spend: val('frSpend', 3.5),
+      income: val('frIncome', 0),
+      rate: val('frRate', 2) / 100,
+      infl: val('frInfl', 2.229) / 100,
+      swr: Math.max(0.001, val('frSwr', 4) / 100),
+      post: val('frPost', 0),
+      targetAge: Math.round(val('frTargetAge', 60)),
+      life: Math.round(val('frLife', 85))
+    };
+  }
+
+  /* ---------- 图表 ---------- */
+  function drawChart(rows, fireNum){
+    var cv = document.getElementById('frChart');
+    if (!cv || !rows.length) return;
+    var w = cv.clientWidth || 620, h = 176;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    var padL = 48, padR = 12, padT = 12, padB = 24;
+    var iw = w - padL - padR, ih = h - padT - padB;
+    var maxV = 0, i;
+    for (i = 0; i < rows.length; i++) maxV = Math.max(maxV, rows[i].principal);
+    maxV = Math.max(maxV, fireNum) * 1.08 || 1;
+    var a0 = rows[0].age, a1 = rows[rows.length - 1].age, spanA = Math.max(1, a1 - a0);
+    function X(a){ return padL + (a - a0) / spanA * iw; }
+    function Y(v){ return padT + ih - (v / maxV) * ih; }
+
+    c.strokeStyle = '#eef1f7'; c.lineWidth = 1;
+    c.font = '10px system-ui, sans-serif';
+    for (var g = 0; g <= 4; g++){
+      var gy = padT + ih * g / 4;
+      c.beginPath(); c.moveTo(padL, gy); c.lineTo(w - padR, gy); c.stroke();
+      c.fillStyle = '#8b97ac'; c.textAlign = 'right';
+      c.fillText(fmtAxis(maxV * (1 - g / 4)), padL - 6, gy + 3);
+    }
+
+    if (fireNum > 0 && fireNum <= maxV){
+      var fy = Y(fireNum);
+      c.save(); c.setLineDash([4, 4]); c.strokeStyle = '#1d4ed8'; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(padL, fy); c.lineTo(w - padR, fy); c.stroke(); c.restore();
+      c.fillStyle = '#1d4ed8'; c.textAlign = 'left';
+      c.fillText('FIRE ' + fmtAxis(fireNum), padL + 4, fy - 4);
+    }
+
+    c.beginPath();
+    for (i = 0; i < rows.length; i++){
+      var px = X(rows[i].age), py = Y(rows[i].principal);
+      if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    var grad = c.createLinearGradient(0, padT, 0, padT + ih);
+    grad.addColorStop(0, 'rgba(192,57,43,.20)');
+    grad.addColorStop(1, 'rgba(192,57,43,.02)');
+    c.lineTo(X(a1), padT + ih); c.lineTo(X(a0), padT + ih); c.closePath();
+    c.fillStyle = grad; c.fill();
+
+    c.beginPath();
+    for (i = 0; i < rows.length; i++){
+      var px2 = X(rows[i].age), py2 = Y(rows[i].principal);
+      if (i === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+    }
+    c.strokeStyle = '#c0392b'; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke();
+
+    c.fillStyle = '#8b97ac'; c.textAlign = 'center';
+    for (var t = 0; t <= 5; t++){
+      var ag = Math.round(a0 + spanA * t / 5);
+      c.fillText(ag + '岁', X(ag), h - 6);
+    }
+  }
+
+  /* ---------- 渲染 ---------- */
+  function renderRows(rows){
+    var h = '';
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      h += '<tr' + (r.depleted ? ' class="hot"' : '') + '>'
+        + '<td>' + r.age + '</td>'
+        + '<td>' + fmtW(r.spend, 2) + '</td>'
+        + '<td>' + fmtW(r.interest, 2) + '</td>'
+        + '<td>' + (r.depleted ? '不足' : fmtW(r.principal, 2)) + '</td></tr>';
+    }
+    document.getElementById('frTbody').innerHTML = h;
+  }
+
+  function renderSwrTable(spend, cur){
+    var rates = [0.03, 0.035, 0.04, 0.045], base = spend / 0.04;
+    var h = '<thead><tr><th>提取率</th><th>需要资产</th><th>相对 4%</th></tr></thead><tbody>';
+    for (var i = 0; i < rates.length; i++){
+      var r = rates[i], need = spend / r, diff = base > 0 ? need / base - 1 : 0;
+      var d = Math.abs(diff) < 0.0005 ? '基准' : (diff > 0 ? '+' : '') + Math.round(diff * 100) + '%';
+      h += '<tr' + (Math.abs(r - cur) < 0.0005 ? ' class="hot"' : '') + '>'
+        + '<td>' + pct1(r) + '</td><td>' + fmtW(need, 1) + ' 万</td><td>' + d + '</td></tr>';
+    }
+    document.getElementById('frSwrTable').innerHTML = h + '</tbody>';
+  }
+
+  function recalc(){
+    var o = readOpt();
+    var sim = fireSimulate(o);
+    var rows = sim.rows;
+    var fireNum = o.spend / o.swr;
+    var real = (1 + o.rate) / (1 + o.infl) - 1;
+
+    var yEl = document.getElementById('frLastYears');
+    var aEl = document.getElementById('frLastAge');
+    if (sim.depletedAt === null){
+      var lastAge = rows.length ? rows[rows.length - 1].age : o.age;
+      yEl.textContent = '≥' + Math.max(0, lastAge - o.age);
+      aEl.textContent = lastAge + '+';
+    } else {
+      yEl.textContent = sim.years;
+      aEl.textContent = sim.depletedAt;
+    }
+
+    var prog = fireNum > 0 ? o.principal / fireNum : 0;
+    document.getElementById('frProg').textContent = fireNum > 0 ? Math.round(prog * 100) + '%' : '—';
+    var gap = Math.max(0, fireNum - o.principal);
+    document.getElementById('frGap').textContent = gap <= 0.05 ? '已达成' : '还差 ' + fmtW(gap, 1) + ' 万';
+    var saveRate = o.income > 0 ? (o.income - o.spend) / o.income : null;
+    document.getElementById('frSaveRate').textContent = saveRate === null ? '—' : Math.round(saveRate * 100) + '%';
+
+    document.getElementById('frB1').textContent = fmtW(fireNum, 1) + ' 万';
+    document.getElementById('frB1s').textContent = '年消费 ' + fmtW(o.spend, 2) + ' 万 ÷ ' + pct1(o.swr);
+
+    var cYears = Math.max(0, o.targetAge - o.age);
+    var coast = cYears > 0 ? fireNum / Math.pow(1 + real, cYears) : fireNum;
+    document.getElementById('frB2').textContent = fmtW(coast, 1) + ' 万';
+    document.getElementById('frB2s').textContent = cYears > 0
+      ? '现在存够，' + o.targetAge + ' 岁靠复利到 ' + fmtW(fireNum, 0) + ' 万' + (real <= 0 ? '（实际收益为负，越等越贵）' : '')
+      : '目标年龄已到，等于 FIRE 数字';
+
+    var barista = Math.max(0, o.spend - o.post) / o.swr;
+    document.getElementById('frB3').textContent = fmtW(barista, 1) + ' 万';
+    document.getElementById('frB3s').textContent = o.post > 0
+      ? '退休后年收入 ' + fmtW(o.post, 1) + ' 万抵掉后'
+      : '填「退休后年收入」可算出更小的目标';
+
+    var saving = o.income - o.spend;
+    var n = yearsToTarget(o.principal, saving, real, fireNum, 60);
+    document.getElementById('frB4').textContent = n === null ? '—' : (n === 0 ? '已达成' : n + ' 年');
+    document.getElementById('frB4s').textContent = saving > 0
+      ? '每年净投入 ' + fmtW(saving, 1) + ' 万 · 实际收益 ' + (real * 100).toFixed(2) + '%'
+      : '填「工作期年收入」可算还需几年';
+
+    renderSwrTable(o.spend, o.swr);
+
+    var mc = monteCarlo(o, 500, 0.12);
+    var color = mc.rate >= 0.85 ? '#0f8a5f' : (mc.rate >= 0.6 ? '#a8801a' : '#c0392b');
+    document.getElementById('frMc').innerHTML =
+      '随机波动压力测试（年化 ' + (o.rate * 100).toFixed(1) + '% ± 12%，500 次）：撑到 ' + o.life + ' 岁的概率 '
+      + '<b style="color:' + color + '">' + Math.round(mc.rate * 100) + '%</b>'
+      + ' · 终值中位 <b>' + fmtW(mc.p50, 0) + ' 万</b>'
+      + '<span>（P10 ' + fmtW(mc.p10, 0) + ' / P90 ' + fmtW(mc.p90, 0) + ' 万）</span>';
+
+    renderRows(rows);
+    drawChart(rows, fireNum);
+    save();
+  }
+
+  /* ---------- 交互 ---------- */
+  var KEYS = ['frPrincipal','frAge','frSpend','frIncome','frRate','frInfl','frSwr','frPost','frTargetAge','frLife'];
+  var timer = null;
+  function schedule(){
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function(){ syncChips(); recalc(); }, 120);
+  }
+  function syncChips(){
+    var v = parseFloat(document.getElementById('frSwr').value);
+    var bs = panel.querySelectorAll('#frSwrChips .chip');
+    for (var i = 0; i < bs.length; i++){
+      var r = parseFloat(bs[i].getAttribute('data-swr'));
+      bs[i].classList.toggle('on', isFinite(v) && Math.abs(r - v) < 1e-6);
+    }
+  }
+  function save(){
+    try {
+      var o = {};
+      for (var i = 0; i < KEYS.length; i++) o[KEYS[i]] = document.getElementById(KEYS[i]).value;
+      localStorage.setItem('kinvault.fire.v1', JSON.stringify(o));
+    } catch (e){}
+  }
+  function restore(){
+    try {
+      var s = JSON.parse(localStorage.getItem('kinvault.fire.v1') || 'null');
+      if (!s) return;
+      for (var i = 0; i < KEYS.length; i++) if (s[KEYS[i]] !== undefined) document.getElementById(KEYS[i]).value = s[KEYS[i]];
+    } catch (e){}
+  }
+
+  for (var i = 0; i < KEYS.length; i++){
+    var el = document.getElementById(KEYS[i]);
+    if (el) el.addEventListener('input', schedule);
+  }
+  document.getElementById('frSwrChips').addEventListener('click', function(e){
+    var b = e.target;
+    while (b && b !== this && !(b.getAttribute && b.getAttribute('data-swr'))) b = b.parentNode;
+    if (!b || b === this) return;
+    document.getElementById('frSwr').value = b.getAttribute('data-swr');
+    syncChips(); recalc();
+  });
+  document.getElementById('frToggle').addEventListener('click', function(){
+    var w = document.getElementById('frTableWrap');
+    var open = w.hidden;
+    w.hidden = !open;
+    this.classList.toggle('on', open);
+  });
+  window.addEventListener('resize', function(){ if (!panel.hidden) schedule(); });
+
+  restore();
+  syncChips();
+  recalc();
+  if (window.__toolHook) window.__toolHook('fire', function(){ syncChips(); recalc(); });
+
+  window.__fire = {
+    simulate: fireSimulate, monteCarlo: monteCarlo, yearsToTarget: yearsToTarget,
+    recalc: recalc, state: readOpt
+  };
 })();
 </script>
 </body>
