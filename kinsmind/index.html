@@ -2,61 +2,92 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
 <title>kinsmind · 思维导图（Web 版）</title>
-<meta name="description" content="kinsmind 思维导图的网页版：输入即上屏、拖拽换父级、自动保存、导出 PNG。纯前端，无需安装。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%92%A1%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="description" content="kinsmind 思维导图的网页版：输入即上屏、拖拽换父级、自动保存、导出 PNG。纯前端，打开就能用。" />
 <style>
   :root{
-    --bg:#F2F3F6; --panel:#FFFFFF; --panel-2:#F7F8FA; --line:#E5E7EC; --line-2:#EEF0F4;
-    --text:#1B1E24; --text-2:#565D6B; --muted:#949AA6; --accent:#3E7BFA; --accent-soft:#EAF1FF;
-    --r:14px; --shadow:0 20px 56px rgba(19,24,34,.12),0 2px 8px rgba(19,24,34,.05);
+    color-scheme: light dark;
+    --bg:#F2F3F6; --panel:#FFFFFF; --panel-2:#F6F7F9; --line:#E5E7EC; --line-2:#EEF0F4;
+    --text:#1B1E24; --text-2:#4E5563; --muted:#6C7381; --accent:#2E6BE6; --accent-soft:#EAF1FF;
+    --radius:14px;
+    --shadow:0 20px 56px rgba(19,24,34,.12), 0 2px 8px rgba(19,24,34,.05);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#131519; --panel:#1D2027; --panel-2:#22262E; --line:#2C313B; --line-2:#262A32;
-      --text:#E9EBF0; --text-2:#A8AEBC; --muted:#767D8C; --accent:#5B93FF; --accent-soft:#1E2A44;
+      --text:#E9EBF0; --text-2:#C2C8D4; --muted:#A6ADBB; --accent:#5B93FF; --accent-soft:#1E2A44;
       --shadow:0 24px 64px rgba(0,0,0,.5);
     }
   }
   *{box-sizing:border-box}
   body{
-    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;
-    background:var(--bg);color:var(--text);
-    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    margin:0; min-block-size:100vh; display:flex; align-items:center; justify-content:center;
+    padding:clamp(16px,4vw,40px);
+    background:var(--bg); color:var(--text);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
   .card{
-    width:100%;max-width:760px;background:var(--panel);border:1px solid var(--line);
-    border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+    inline-size:100%; max-inline-size:760px; background:var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:clip;
   }
-  header{display:flex;align-items:center;gap:12px;padding:22px 26px;border-bottom:1px solid var(--line-2)}
-  .mark{width:38px;height:38px;border-radius:10px;flex:0 0 38px;background:linear-gradient(160deg,#39C46A,#0E9F5B);display:flex;align-items:center;justify-content:center}
-  h1{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
-  header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
-  .body{padding:22px 26px 8px}
-  .lead{margin:0 0 18px;color:var(--text-2);font-size:13.5px}
-  ul.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
-  ul.features li{display:flex;gap:9px;font-size:13px;color:var(--text-2);align-items:flex-start}
-  ul.features b{color:var(--text);font-weight:600}
-  .dot{width:16px;height:16px;border-radius:5px;background:var(--accent-soft);color:var(--accent);flex:0 0 16px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:2px}
-  .cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 26px 26px;border-top:1px solid var(--line-2);margin-top:22px;background:var(--panel-2)}
+  .card > header{display:flex; align-items:center; gap:12px; padding:22px 26px; border-block-end:1px solid var(--line-2)}
+  .mark{
+    inline-size:38px; block-size:38px; border-radius:10px; flex:0 0 auto;
+    background:linear-gradient(160deg,#39C46A,#0E9F5B);
+    display:grid; place-items:center;
+  }
+  h1{margin:0; font-size:1.08rem; font-weight:650; letter-spacing:-.01em}
+  header p{margin:2px 0 0; font-size:.78rem; color:var(--muted)}
+  .body{padding:22px 26px 6px}
+  .lead{margin:0 0 18px; color:var(--text-2); font-size:.9rem}
+  ul.features{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 24px}
+  ul.features li{display:grid; grid-template-columns:18px 1fr; gap:9px; font-size:.84rem; color:var(--text-2); align-items:start}
+  ul.features b{color:var(--text); font-weight:600}
+  .dot{
+    inline-size:18px; block-size:18px; border-radius:5px; background:var(--accent-soft);
+    color:var(--accent); display:grid; place-items:center; font-size:10px; font-weight:700; margin-block-start:1px;
+  }
+  .cta{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:18px 26px 22px; margin-block-start:20px;
+    border-block-start:1px solid var(--line-2); background:var(--panel-2);
+  }
   a.open{
-    display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:9px;
-    background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;
-    box-shadow:0 2px 8px rgba(62,123,250,.35);transition:transform .12s,filter .12s;
+    display:inline-flex; align-items:center; gap:8px;
+    min-block-size:44px; padding-inline:18px; border-radius:9px;
+    background:var(--accent); color:#fff; text-decoration:none;
+    font-weight:600; font-size:.9rem; box-shadow:0 2px 8px rgba(46,107,230,.35);
+    transition:filter .14s ease, transform .14s ease;
   }
-  a.open:hover{filter:brightness(1.05)}
-  a.open:active{transform:scale(.98)}
-  .hint{font-size:11.5px;color:var(--muted)}
-  kbd{font:inherit;font-size:10.5px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--text-2)}
-  @media (max-width:560px){ ul.features{grid-template-columns:1fr} header{padding:18px} .body{padding:18px 18px 0} .cta{padding:16px 18px 20px} }
+  a.open:hover{filter:brightness(1.06)}
+  a.open:active{transform:scale(.985)}
+  a.open:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+  .hint{font-size:.74rem; color:var(--muted); max-inline-size:46ch}
+  kbd{
+    font:inherit; font-size:.72rem; background:var(--panel); border:1px solid var(--line);
+    border-radius:4px; padding-inline:4px; color:var(--text-2);
+  }
+  @media (max-width:600px){
+    ul.features{grid-template-columns:1fr}
+    .card > header{padding:18px}
+    .body{padding:18px 18px 0}
+    .cta{padding:16px 18px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    a.open{transition:none}
+    a.open:active{transform:none}
+  }
 </style>
 </head>
 <body>
 <main class="card">
   <header>
-    <div class="mark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .9 1.6l.1.5h5l.1-.5c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/>
       </svg>
     </div>
@@ -67,25 +98,27 @@
   </header>
 
   <div class="body">
-    <p class="lead">这个页面里跑的是完整应用，下面只列它能做的事。</p>
+    <p class="lead">页面里跑的是完整应用，下面只列它能做的事。</p>
     <ul class="features">
-      <li><span class="dot">1</span><span><b>输入即上屏</b>：双击节点直接在卡片上打字，字随打随长、自动换行</span></li>
-      <li><span class="dot">2</span><span><b>拖拽改结构</b>：拖动节点换父级，原位留淡影，落点高亮，松手 170ms 缓动归位</span></li>
-      <li><span class="dot">3</span><span><b>三栏布局</b>：左侧大纲与文件、中间画布、右侧检查器（文字 / 备注 / 颜色 / 字号）</span></li>
-      <li><span class="dot">4</span><span><b>自动保存</b>：改动写入浏览器本地存储，关掉页面再打开还在</span></li>
-      <li><span class="dot">5</span><span><b>导出</b>：PNG 图片（2 倍分辨率）、JSON 数据、Markdown、纯文本大纲</span></li>
-      <li><span class="dot">6</span><span><b>看图的几种方式</b>：焦点模式、查找跳转、适应窗口、抓手平移</span></li>
-      <li><span class="dot">7</span><span><b>五套配色</b>：Catppuccin / Tailwind / Material / Ant Design / Open Color，深浅色自动切换</span></li>
-      <li><span class="dot">8</span><span><b>快捷键</b>：<kbd>Tab</kbd> 子节点 <kbd>Enter</kbd> 兄弟 <kbd>F2</kbd> 编辑 <kbd>⌘Z</kbd> 撤销 <kbd>⌘F</kbd> 查找</span></li>
+      <li><span class="dot" aria-hidden="true">1</span><span><b>输入即上屏</b>：双击节点直接在卡片上打字，字随打随长、自动换行。</span></li>
+      <li><span class="dot" aria-hidden="true">2</span><span><b>拖拽改结构</b>：拖动节点换父级，原位留淡影，落点高亮，松手缓动归位。</span></li>
+      <li><span class="dot" aria-hidden="true">3</span><span><b>三栏布局</b>：左侧大纲与文件、中间画布、右侧检查器（文字 / 备注 / 颜色 / 字号）。</span></li>
+      <li><span class="dot" aria-hidden="true">4</span><span><b>自动保存</b>：改动写入浏览器本地存储，关掉页面再打开还在。</span></li>
+      <li><span class="dot" aria-hidden="true">5</span><span><b>导出</b>：PNG 图片（2 倍分辨率）、JSON 数据、Markdown、纯文本大纲。</span></li>
+      <li><span class="dot" aria-hidden="true">6</span><span><b>看图的几种方式</b>：焦点模式、查找跳转、适应窗口、抓手平移。</span></li>
+      <li><span class="dot" aria-hidden="true">7</span><span><b>五套配色</b>：Catppuccin / Tailwind / Material / Ant Design / Open Color，跟随系统深浅色。</span></li>
+      <li><span class="dot" aria-hidden="true">8</span><span><b>快捷键</b>：<kbd>Tab</kbd> 子节点 · <kbd>Enter</kbd> 兄弟 · <kbd>F2</kbd> 编辑 · <kbd>Ctrl Z</kbd> 撤销 · <kbd>Ctrl F</kbd> 查找。</span></li>
     </ul>
   </div>
 
   <div class="cta">
     <a class="open" href="./app/">
       打开 kinsmind
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+      </svg>
     </a>
-    <span class="hint">网页版数据存在本机浏览器；想要「打开本地文件 / 自动备份」的完整文件系统，用桌面版 exe。</span>
+    <p class="hint">网页版数据存在本机浏览器；要「打开本地文件 / 自动备份」的完整文件系统，用桌面版 exe。</p>
   </div>
 </main>
 </body>
