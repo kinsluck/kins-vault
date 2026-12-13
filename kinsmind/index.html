@@ -66,7 +66,10 @@
   a.open:hover{filter:brightness(1.06)}
   a.open:active{transform:scale(.985)}
   a.open:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
-  .hint{font-size:.74rem; color:var(--muted); max-inline-size:46ch}
+  .hint{font-size:.74rem; color:var(--muted); max-inline-size:52ch}
+  a.dl{color:var(--accent); text-underline-offset:2px}
+  a.dl:hover{text-decoration-thickness:2px}
+  a.dl:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
   kbd{
     font:inherit; font-size:.72rem; background:var(--panel); border:1px solid var(--line);
     border-radius:4px; padding-inline:4px; color:var(--text-2);
@@ -118,7 +121,8 @@
         <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
       </svg>
     </a>
-    <p class="hint">网页版数据存在本机浏览器；要「打开本地文件 / 自动备份」的完整文件系统，用桌面版 exe。</p>
+    <p class="hint">网页版数据存在本机浏览器；要「打开本地文件 / 自动备份」的完整文件系统，用
+      <a class="dl" href="../kinsmind-v5.0-win.zip">桌面版（免安装 zip，17MB）</a>。</p>
   </div>
 </main>
 </body>
